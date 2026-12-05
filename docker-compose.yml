@@ -1,0 +1,42 @@
+services:
+  voiceguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voiceguard-app
+    ports:
+      - "8000:8000"
+    environment:
+      VOICEGUARD_ENVIRONMENT: production
+      VOICEGUARD_DATABASE_URL: sqlite:////app/data/voiceguard.db
+      VOICEGUARD_AUTO_SEED: "true"
+      VOICEGUARD_ENABLE_PRESIDIO: "true"
+      VOICEGUARD_LLM_ENABLED: "false"
+    volumes:
+      - voiceguard_data:/app/data
+    restart: unless-stopped
+
+  # Optional PostgreSQL profile for production 100k/day deployment:
+  # docker compose --profile postgres up --build
+  postgres:
+    image: postgres:16-alpine
+    container_name: voiceguard-postgres
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_DB: voiceguard
+      POSTGRES_USER: voiceguard
+      POSTGRES_PASSWORD: voiceguard_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/repositories/postgres_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voiceguard"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  voiceguard_data:
+  postgres_data:

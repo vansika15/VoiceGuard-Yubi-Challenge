@@ -1,0 +1,13 @@
+fastapi==0.141.1
+uvicorn==0.52.4
+pydantic==2.13.5
+pydantic-settings==2.15.0
+SQLAlchemy==2.0.52
+PyYAML==6.0.3
+httpx==0.28.1
+presidio-analyzer==2.2.366
+spacy==3.8.18
+python-dotenv==1.2.2
+python-multipart==0.0.34
+pytest==9.0.2
+locust==2.48.0
