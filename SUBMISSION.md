@@ -1,7 +1,10 @@
 # VoiceGuard — Yubi Engineering Campus Challenge Submission
 
-**Problem Statement 4**: AI Voice Agent Safety & Invariant Verification  
-**Project Name**: VoiceGuard
+- **Problem Number & Title**: Problem 4 – AI Voice Agent Safety & Invariant Verification
+- **Project Name**: VoiceGuard
+- **Candidate Name**: Vansika Jain
+- **Institution & Roll Identifier**: VIT Vellore | 23BCE0100
+- **GitHub Repository**: https://github.com/vansika15/VoiceGuard-Yubi-Challenge
 
 ---
 
